@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>joy_beyoutyparlour | Nail Studio</title>
+<meta name="description" content="joy_beyoutyparlour nail studio: Gel-X, acrylic sets, hand-painted nail art, 3D florals and gold charms. Book your set.">
+<meta name="theme-color" content="#0d0b0c">
+<meta property="og:title" content="joy_beyoutyparlour | Nail Studio">
+<meta property="og:description" content="Sharp shapes, hand-painted detail, finished in gold. Book your set.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d0b0c'/%3E%3Cpath d='M32 8c2 14 14 26 14 40 0 8-6 12-14 12s-14-4-14-12C18 34 30 22 32 8z' fill='%23ff4f9d' stroke='%23d9b45f' stroke-width='3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0d0b0c;--ink:#1a1315;--blush:#fbe9e6;--cream:#fff7f3;--pink:#ff4f9d;--rose:#f6b9cf;--gold:#d9b45f;--gold2:#f2d890;--mute:#6f5d61;
+  --disp:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--blush);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--disp);font-weight:400;margin:0;line-height:.95;letter-spacing:.02em;text-transform:uppercase}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* loader: nail fills with polish, then black curtains split open */
+#loader{position:fixed;inset:0;z-index:100}
+#loader.done{display:none}
+.cur{position:absolute;left:0;right:0;height:50.5%;background:var(--black);transition:transform 1s cubic-bezier(.75,0,.2,1)}
+.ct{top:0}.cb{bottom:0}
+.lc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .35s}
+.nail{width:min(30vw,120px);height:auto;filter:drop-shadow(0 0 22px rgba(255,79,157,.35))}
+#count{font:400 64px/1 var(--disp);letter-spacing:.06em;color:var(--gold2)}
+.ln{font:600 12px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+#loader.open .lc{opacity:0}
+#loader.open .ct{transform:translateY(-101%)}
+#loader.open .cb{transform:translateY(101%)}
+.hero-in,.top{transition:opacity .9s ease,transform .9s ease}
+html.pre .hero-in,html.pre .top{opacity:0;transform:translateY(24px)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;padding:84px 0 100px;background:var(--black);color:#fff}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 28%,rgba(255,79,157,.34),transparent 70%),radial-gradient(50% 35% at 10% 90%,rgba(217,180,95,.16),transparent 70%)}
+.top{position:absolute;z-index:3;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font:400 26px var(--disp);letter-spacing:.14em;color:var(--gold2)}
+.logo i{font-style:normal;color:var(--pink);margin:0 6px;font-size:14px}
+.ig{font:500 13px var(--sans);color:#fff;text-decoration:none;border:1px solid rgba(217,180,95,.5);padding:8px 14px;border-radius:999px;letter-spacing:.02em}
+.hero-in{position:relative;z-index:2}
+.fan{position:relative;width:min(80vw,330px);height:min(66vw,270px);margin:0 auto 34px}
+.fc{position:absolute;bottom:0;left:50%;width:50%;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:2px solid var(--gold2);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.fc img{width:100%;height:100%;object-fit:cover;display:block}
+.fl{transform:translateX(-103%) rotate(-8deg);transform-origin:bottom right}
+.fr{transform:translateX(3%) rotate(8deg);transform-origin:bottom left}
+.fm{width:56%;transform:translateX(-50%);z-index:2;bottom:-10px;box-shadow:0 22px 60px rgba(255,79,157,.4)}
+.eyebrow-w{font:600 12px var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold2);margin:0 0 10px}
+.hero h1{font-size:clamp(60px,19vw,190px);line-height:.88;color:#fff}
+.hero h1 span{display:block}
+.hero h1 em{display:block;font-style:normal;font-size:.5em;letter-spacing:.34em;margin-top:6px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:28ch;margin:18px auto 24px;font:italic 500 25px/1.2 var(--serif);color:#f1dfe3}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.hero .row{justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:14px 24px;font:700 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.pink{background:var(--pink);color:var(--black);border-color:var(--pink);box-shadow:0 10px 28px rgba(255,79,157,.4)}
+.btn.ghost{color:#fff;border-color:rgba(242,216,144,.7)}
+
+.marquee{overflow:hidden;background:var(--pink);padding:12px 0;border-block:2px solid var(--black)}
+.mq{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq span{font:400 28px var(--disp);letter-spacing:.12em;color:var(--black);padding-right:34px;white-space:nowrap;text-transform:uppercase}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:84px 0 40px}
+section.tight{padding-top:20px}
+.dark{background:var(--black);color:#fff}
+h2{font-size:clamp(48px,13vw,110px)}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--pink);margin:0 0 10px}
+.dark .eyebrow{color:var(--gold2)}
+.sub{color:var(--mute);margin-top:14px;max-width:44ch;font-size:16px}
+.dark .sub{color:#cdb9bd}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 24px}
+.chip{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:9px 16px;font:500 14px var(--sans);color:var(--ink);transition:all .25s}
+.chip[aria-pressed="true"]{background:var(--black);color:var(--gold2);border-color:var(--black)}
+.grid{columns:2;column-gap:12px}
+.tile{break-inside:avoid;margin:0 0 12px;border-radius:26px;overflow:hidden;position:relative;display:block;width:100%;border:0;padding:0;background:var(--black);cursor:pointer}
+.tile img{display:block;width:100%;height:auto;transition:transform .6s}
+.tile:hover img{transform:scale(1.04)}
+.tile em{position:absolute;left:10px;bottom:10px;font:600 12px var(--sans);font-style:normal;letter-spacing:.06em;color:#fff;background:rgba(13,11,12,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(242,216,144,.45);padding:7px 12px;border-radius:999px}
+.tile.hide{display:none}
+
+/* menu list */
+.mlist{margin-top:34px;border-top:1px solid rgba(217,180,95,.3)}
+.mi{display:grid;grid-template-columns:48px 1fr 46px;gap:14px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(217,180,95,.3)}
+.mi .no{font:400 38px/1 var(--disp);color:var(--gold)}
+.mi h3{font-size:32px;color:#fff}
+.mi p{color:#cdb9bd;font-size:14px;margin-top:6px;max-width:40ch}
+.mi small{display:block;margin-top:8px;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.go{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-size:20px;transition:all .25s}
+.go:hover{background:var(--pink);border-color:var(--pink);color:var(--black)}
+
+/* about */
+.two{display:grid;gap:40px;align-items:center}
+.frame{position:relative;width:min(68vw,300px);margin:12px auto}
+.frame::before{content:"";position:absolute;inset:-12px;border:2px solid var(--gold);border-radius:40px}
+.frame img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 32%;border-radius:30px}
+.perks{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:18px}
+.perks li{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.perks li::before{content:"✦";color:var(--pink);font-size:16px;line-height:1.7}
+.perks b{display:block;font:400 28px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.perks span{color:var(--mute);font-size:14px}
+.narrow{max-width:720px}
+details{border-bottom:1px solid rgba(26,19,21,.25);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font:400 28px var(--disp);letter-spacing:.04em;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 30px var(--sans);color:var(--pink);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 18px;max-width:52ch}
+
+/* booking: cream paper on black */
+.book{background:radial-gradient(70% 40% at 90% 0,rgba(255,79,157,.2),transparent 70%),radial-gradient(70% 40% at 5% 30%,rgba(217,180,95,.14),transparent 70%),var(--black);color:#fff;padding:90px 0 150px}
+.book h2{color:#fff}
+.book .wrap>.eyebrow{color:var(--gold2)}
+.book .sub{color:#cdb9bd}
+.bk{display:grid;gap:22px;margin-top:34px}
+.bk>*{min-width:0}
+.paper{position:relative;background:var(--cream);color:var(--ink);border-radius:8px;padding:30px 24px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.paper::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold);pointer-events:none;border-radius:4px}
+.paper>*{position:relative}
+.stp{display:flex;align-items:center;gap:12px;margin:30px 0 16px}
+.stp:first-child{margin-top:0}
+.stp b{font:400 36px/1 var(--disp);color:var(--pink)}
+.stp h3{font-size:24px;letter-spacing:.06em}
+.stp::after{content:"";flex:1;height:1px;background:rgba(26,19,21,.25)}
+.lbl{display:block;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.paper label{display:block;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:18px 0 6px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f2 label{margin-top:0}
+.paper input,.paper select,.paper textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid rgba(26,19,21,.28);border-radius:10px;padding:13px 14px}
+.paper textarea{resize:vertical}
+.paper input::placeholder,.paper textarea::placeholder{color:#a08f93}
+#fmsg{min-height:22px;margin:14px 0 4px;font-size:14px;color:#c2255c}
+.paper .row .btn{flex:1 1 100%;padding:17px 24px;font-size:14px}
+.fine{text-align:center;color:var(--mute);font-size:13px;margin-top:12px}
+.sum{position:relative;border:1px solid var(--gold);border-radius:8px;padding:30px 24px;background:rgba(255,255,255,.04)}
+.sum h3{font-size:44px;text-align:center;color:var(--gold2)}
+.sum .s2{text-align:center;color:#cdb9bd;font-size:14px;margin:6px 0 16px}
+.sum .r{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed rgba(217,180,95,.4);font-size:14px}
+.sum .r span{color:#cdb9bd}
+.sum .r b{font-weight:600;text-align:right;color:#fff}
+.sum ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;font-size:14px;color:#cdb9bd}
+.sum li{display:flex;gap:10px}
+.sum li::before{content:"✦";color:var(--pink);font-size:12px;margin-top:3px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:64px;padding-top:34px;border-top:1px solid rgba(217,180,95,.3);font-size:14px;color:#cdb9bd}
+.cols h4{margin:0 0 8px;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.cols a{display:block;text-decoration:none;padding:3px 0}
+.cols a:hover{color:#fff}
+.cols a[hidden]{display:none}
+.wm{margin-top:46px;text-align:center;font:400 clamp(44px,15vw,200px)/.9 var(--disp);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(217,180,95,.55);user-select:none;white-space:nowrap;overflow:hidden}
+
+/* set roller: slot machine */
+.slotsec{background:radial-gradient(70% 45% at 50% 30%,rgba(255,79,157,.22),transparent 70%),linear-gradient(180deg,#fbe9e6,#f7d3df 55%,#fbe9e6);padding:84px 0 40px;overflow:hidden}
+.slotwrap{position:relative;max-width:400px;margin:36px auto 0}
+.mach{position:relative;background:linear-gradient(180deg,#191213,#0a0708);border-radius:28px;padding:16px 14px 18px;border:2px solid var(--gold);box-shadow:0 0 0 6px #0d0b0c,0 0 0 7px rgba(217,180,95,.55),0 34px 60px rgba(130,20,75,.38),inset 0 0 44px rgba(255,79,157,.1)}
+.lights{display:flex;justify-content:space-between;padding:0 6px 12px}
+.lights i{width:7px;height:7px;border-radius:50%;background:#4d3f33;box-shadow:0 0 0 1px rgba(217,180,95,.35)}
+.mach.idle .lights i{background:var(--gold2);box-shadow:0 0 8px rgba(242,216,144,.6);animation:twk 2.8s ease-in-out infinite}
+.mach.spin .lights i{animation:chase .7s linear infinite}
+.mach.win .lights i{background:var(--gold2);box-shadow:0 0 12px var(--gold);animation:flash .45s 5}
+@keyframes twk{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes chase{0%,100%{background:#4d3f33;box-shadow:none}50%{background:var(--pink);box-shadow:0 0 10px var(--pink)}}
+@keyframes flash{0%,100%{opacity:.4}50%{opacity:1}}
+.mhead{text-align:center;font:600 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin:0 0 12px}
+.mhead b{color:var(--pink);margin:0 4px}
+.reels{display:flex;align-items:flex-start;gap:6px}
+.rl{flex:1;min-width:0;height:var(--h,90px);border-radius:999px 999px 10px 10px;overflow:hidden;position:relative;background:#000;box-shadow:0 0 0 1px rgba(217,180,95,.75),inset 0 0 14px rgba(0,0,0,.7)}
+.rl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 24%,transparent 76%,rgba(0,0,0,.5));pointer-events:none}
+.strip{will-change:transform}
+.strip img{display:block;width:100%;height:var(--h,100px);object-fit:cover;background:#000}
+.rl.go .strip{filter:blur(1.4px) brightness(.95)}
+.rl.land{animation:land .4s ease-out}
+@keyframes land{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.mstat{text-align:center;font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin:14px 0 0;min-height:16px}
+.lever{position:absolute;right:-17px;top:24%;width:28px;height:124px;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lever .rod{position:absolute;left:11px;top:20px;width:6px;height:96px;border-radius:3px;background:linear-gradient(90deg,#8a6a2b,#f2d890,#8a6a2b);transform-origin:50% 100%;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
+.lever .knob{position:absolute;left:1px;top:0;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c0,#d9b45f 55%,#7a5a1f);box-shadow:0 4px 10px rgba(0,0,0,.4);transition:transform .32s cubic-bezier(.3,.7,.3,1)}
+.lever.pull .knob{transform:translateY(74px)}
+.lever.pull .rod{transform:scaleY(.22)}
+.foil{position:absolute;inset:0;pointer-events:none}
+.foil i{position:absolute;left:50%;top:50%;width:9px;height:12px;background:linear-gradient(135deg,#fff6c8,#d9b45f);clip-path:polygon(10% 0,100% 20%,80% 100%,0 70%);animation:fall 1.7s ease-out forwards}
+.foil i.p{background:linear-gradient(135deg,#ffd6e8,#ff4f9d)}
+@keyframes fall{0%{transform:translate(0,0) rotate(0) scale(.5);opacity:1}35%{transform:translate(var(--dx),var(--up)) rotate(calc(var(--r)*.5)) scale(1);opacity:1}100%{transform:translate(calc(var(--dx)*1.25),var(--dn)) rotate(var(--r)) scale(.9);opacity:0}}
+.spinres{text-align:center;margin-top:30px}
+.res{font:italic 500 25px/1.15 var(--serif);color:var(--ink);min-height:30px}
+.res b{display:block;font:400 40px/1 var(--disp);letter-spacing:.04em;text-transform:uppercase;margin-top:6px}
+.spinres .row{justify-content:center;margin-top:18px}
+.spinres .btn:disabled{opacity:.55;cursor:default}
+.spinres .btn[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.mach.idle .lights i,.mach.spin .lights i,.mach.win .lights i{animation:none}}
+
+/* dock + menu sheet */
+.dock{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(94vw,420px);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px;border-radius:999px;background:rgba(13,11,12,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(217,180,95,.55);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.dock>button,.dock>a.askl{background:none;border:0;padding:11px 14px;border-radius:999px;font:500 14px var(--sans);color:#fff;display:flex;gap:8px;align-items:center;text-decoration:none}
+.dock .btn{padding:13px 18px;font-size:12px}
+.icon{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(13,11,12,.97);padding:calc(26px + env(safe-area-inset-top,0px)) 28px 120px;display:flex;flex-direction:column;justify-content:center;gap:2px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#sheet.open{opacity:1;visibility:visible}
+#sheet a{font:400 clamp(60px,18vw,110px)/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:#fff}
+#sheet a:hover{color:var(--pink)}
+#sheet .x{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:22px}
+
+/* viewer */
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,7,8,.96);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#lb.open{opacity:1;visibility:visible}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 14px}
+#lb img{max-width:90vw;max-height:72svh;border-radius:22px;border:1px solid rgba(242,216,144,.6);box-shadow:0 20px 70px rgba(255,79,157,.25)}
+#lb figcaption{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;color:#fff;font:italic 500 26px var(--serif)}
+#lb .lbx{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:20px}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(242,216,144,.55);background:rgba(13,11,12,.6);color:var(--gold2);font-size:26px;line-height:1;display:grid;place-items:center}
+#lbp{left:10px}#lbn{right:10px}
+
+@media(min-width:760px){
+  .wrap{padding:0 40px}
+  .grid{columns:3}
+  .two{grid-template-columns:.8fr 1.2fr;gap:80px}
+  .cols{grid-template-columns:repeat(3,1fr)}
+  .fan{width:420px;height:340px}
+}
+@media(min-width:900px){.bk{grid-template-columns:1.3fr 1fr;align-items:start}.paper,.sum{padding:40px 36px}.sum{position:sticky;top:30px}}
+@media(prefers-reduced-motion:reduce){.mq{animation:none}*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="cur ct"></div><div class="cur cb"></div>
+  <div class="lc">
+    <svg class="nail" viewBox="0 0 120 260" width="120" height="260">
+      <defs>
+        <clipPath id="nc"><path d="M60 6C64 40 96 96 96 170C96 214 80 242 60 244C40 242 24 214 24 170C24 96 56 40 60 6Z"/></clipPath>
+        <linearGradient id="np" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa3cb"/><stop offset="1" stop-color="#ff3d8f"/></linearGradient>
+      </defs>
+      <g clip-path="url(#nc)"><rect id="nfill" x="0" y="262" width="120" height="262" fill="url(#np)"/></g>
+      <path d="M60 6C64 40 96 96 96 170C96 214 80 242 60 244C40 242 24 214 24 170C24 96 56 40 60 6Z" fill="none" stroke="#e3c06a" stroke-width="2.5"/>
+    </svg>
+    <span id="count">000</span>
+    <span class="ln">joy_beyoutyparlour</span>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="top"><div class="wrap"><span class="logo">JB<i>✦</i>Parlour</span><a class="ig" href="https://instagram.com/joy_beyoutyparlour" target="_blank" rel="noopener">@joy_beyoutyparlour</a></div></div>
+  <div class="wrap hero-in">
+    <div class="fan" aria-hidden="true">
+      <div class="fc fl"><img id="f1" alt=""></div>
+      <div class="fc fr"><img id="f2" alt=""></div>
+      <div class="fc fm"><img id="f3" alt="Pink leopard florals nail set"></div>
+    </div>
+    <p class="eyebrow-w">Nail studio</p>
+    <h1><span>Joy Beyouty</span><em>Parlour</em></h1>
+    <p class="lede">Sharp shapes. Hand-painted detail. Finished in gold.</p>
+    <div class="row"><a class="btn pink" href="#book">Book your set</a><a class="btn ghost" href="#work">See the lookbook</a></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="mq"><span>Gel-X ✦ Acrylics ✦ 3D florals ✦ Gold charms ✦ Chrome ✦ Stiletto ✦ Nail art ✦ </span><span>Gel-X ✦ Acrylics ✦ 3D florals ✦ Gold charms ✦ Chrome ✦ Stiletto ✦ Nail art ✦ </span></div></div>
+
+<main>
+<section id="spin" class="slotsec"><div class="wrap">
+  <p class="eyebrow">Cannot decide?</p>
+  <h2>Spin for your next set</h2>
+  <p class="sub">Pull the lever and let luck pick a set from the lookbook. Love it? Book it in one tap.</p>
+  <div class="slotwrap">
+    <div class="mach idle" id="mach">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="mhead" id="mhead">Pull to spin <b>✦</b> joy_beyoutyparlour</p>
+      <div class="reels" id="reels" aria-hidden="true"></div>
+      <p class="mstat" id="mstat">Ready</p>
+      <div class="foil" id="foil" aria-hidden="true"></div>
+    </div>
+    <button class="lever" id="lever" type="button" aria-label="Pull the lever to spin"><span class="rod"></span><span class="knob"></span></button>
+  </div>
+  <div class="spinres">
+    <p class="res" id="res" role="status" aria-live="polite">Pull the lever, or tap the button.</p>
+    <div class="row"><button class="btn pink" id="spinbtn" type="button">Spin the set</button><a class="btn" id="spinbook" href="#book" hidden>Book this set</a></div>
+  </div>
+</div></section>
+
+<section id="work" class="light"><div class="wrap">
+  <p class="eyebrow">Fresh sets</p>
+  <h2>The lookbook</h2>
+  <p class="sub">Tap any set to see it full size, then book the same look.</p>
+  <div class="chips" role="group" aria-label="Filter lookbook">
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="florals">Florals</button>
+    <button class="chip" aria-pressed="false" data-f="charms">Gold charms</button>
+    <button class="chip" aria-pressed="false" data-f="gelx">Gel-X</button>
+    <button class="chip" aria-pressed="false" data-f="dark">Dark art</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="menu" class="dark"><div class="wrap">
+  <p class="eyebrow">What we do</p>
+  <h2>The menu</h2>
+  <p class="sub">Every set is made around your shape, length and mood. Prices depend on length and detail, so ask for yours.</p>
+  <div class="mlist" id="mlist"></div>
+</div></section>
+
+<section id="about" class="light"><div class="wrap two">
+  <div class="frame"><img id="ownimg" alt="The artist behind joy_beyoutyparlour" loading="lazy"></div>
+  <div>
+    <p class="eyebrow">Meet the artist</p>
+    <h2>Details you can feel</h2>
+    <p class="sub">A calm, pink-and-black space where your set is shaped, painted and finished by hand. Bring your inspo, or let us surprise you.</p>
+    <ul class="perks">
+      <li><div><b>Your shape, your length</b><span>From short almond to extra long stiletto.</span></div></li>
+      <li><div><b>Hand-painted detail</b><span>Leopard, marble, florals and ghost art, all drawn by hand.</span></div></li>
+      <li><div><b>Gold finishing</b><span>Charms, chains and 3D blooms for the showpiece nail.</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="care" class="light tight"><div class="wrap narrow">
+  <p class="eyebrow">Nail care</p>
+  <h2>Keep it flawless</h2>
+  <details open><summary>Look after your set</summary><p>Use cuticle oil daily and wear gloves for cleaning. Treat your nails as jewellery, not tools, so avoid opening cans or scraping with them.</p></details>
+  <details><summary>Before your appointment</summary><p>Arrive with clean, bare hands and no polish on top of old product. Send your inspiration photos in advance so your set is planned and ready.</p></details>
+  <details><summary>Refills and removal</summary><p>Book a refill every two to three weeks to keep length and shape strong. Never peel or pull off a set, because it damages your natural nails.</p></details>
+</div></section>
+</main>
+
+<footer class="book" id="book"><div class="wrap">
+  <p class="eyebrow">Reservations</p>
+  <h2>Reserve your set</h2>
+  <p class="sub">Three quick steps. Send it on WhatsApp with your inspo photos and we will confirm your slot.</p>
+  <div class="bk">
+    <div class="paper" role="group" aria-label="Booking request">
+      <div class="stp"><b>01</b><h3 id="tl">Pick your service</h3></div>
+      <div class="types" id="svcs" aria-labelledby="tl"><button type="button" class="chip" data-t="Gel-X" aria-pressed="true">Gel-X</button><button type="button" class="chip" data-t="Acrylic set" aria-pressed="false">Acrylic set</button><button type="button" class="chip" data-t="Nail art" aria-pressed="false">Nail art</button><button type="button" class="chip" data-t="3D and charms" aria-pressed="false">3D and charms</button><button type="button" class="chip" data-t="Chrome" aria-pressed="false">Chrome</button><button type="button" class="chip" data-t="Refill or removal" aria-pressed="false">Refill or removal</button></div>
+      <div class="stp"><b>02</b><h3>Shape and length</h3></div>
+      <span class="lbl">Shape</span>
+      <div class="types" id="shapes"><button type="button" class="chip" data-t="Stiletto" aria-pressed="true">Stiletto</button><button type="button" class="chip" data-t="Almond" aria-pressed="false">Almond</button><button type="button" class="chip" data-t="Coffin" aria-pressed="false">Coffin</button><button type="button" class="chip" data-t="Square" aria-pressed="false">Square</button></div>
+      <span class="lbl">Length</span>
+      <div class="types" id="lens"><button type="button" class="chip" data-t="Short" aria-pressed="false">Short</button><button type="button" class="chip" data-t="Medium" aria-pressed="false">Medium</button><button type="button" class="chip" data-t="Long" aria-pressed="true">Long</button><button type="button" class="chip" data-t="XL" aria-pressed="false">XL</button></div>
+      <div class="stp"><b>03</b><h3>Date and details</h3></div>
+      <div class="f2">
+        <div><label for="d">Preferred date</label><input id="d" type="date"></div>
+        <div><label for="t">Time of day</label><select id="t"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Not sure yet</option></select></div>
+      </div>
+      <div class="f2">
+        <div><label for="n">Your name</label><input id="n" autocomplete="name" placeholder="Full name"></div>
+        <div><label for="p">Phone or WhatsApp</label><input id="p" type="tel" autocomplete="tel" placeholder="Your number"></div>
+      </div>
+      <label for="m">Colours, design or notes</label><textarea id="m" rows="3" placeholder="Colours you love, charms, a design you saw"></textarea>
+      <p id="fmsg" role="alert"></p>
+      <div class="row"><a class="btn pink" id="wa" href="#book" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+      <p class="fine">No payment on this page. Send your inspo photos in the chat once it opens.</p>
+    </div>
+    <aside class="sum" aria-label="Booking summary">
+      <h3>Your set</h3>
+      <p class="s2">Updates as you choose</p>
+      <div class="r"><span>Service</span><b id="s-svc">Gel-X</b></div>
+      <div class="r"><span>Shape</span><b id="s-shape">Stiletto</b></div>
+      <div class="r"><span>Length</span><b id="s-len">Long</b></div>
+      <div class="r"><span>Date</span><b id="s-date">To be agreed</b></div>
+      <div class="r"><span>Time</span><b id="s-time">Morning</b></div>
+      <div class="r"><span>Name</span><b id="s-name">Your name</b></div>
+      <ul>
+        <li>We confirm your slot on WhatsApp.</li>
+        <li>Send inspo photos so we can plan your set.</li>
+        <li>A deposit may hold your appointment.</li>
+      </ul>
+    </aside>
+  </div>
+  <div class="cols">
+    <div><h4>Visit</h4>By appointment</div>
+    <div><h4>Follow</h4><a href="https://instagram.com/joy_beyoutyparlour" target="_blank" rel="noopener">@joy_beyoutyparlour</a><a id="fwa" href="#book" hidden>WhatsApp us</a></div>
+    <div><h4>Explore</h4><a href="#work">Lookbook</a><a href="#menu">Menu</a><a href="#top">Back to top</a></div>
+  </div>
+  <div class="wm" aria-hidden="true">JOY BEYOUTY</div>
+</div></footer>
+
+<nav class="dock" aria-label="Quick actions">
+  <button id="menuBtn" aria-expanded="false" aria-controls="sheet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16"/></svg>Menu</button>
+  <a class="btn pink" href="#book">Book your set</a>
+  <a id="ask" class="askl" href="#book"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</a>
+</nav>
+
+<div id="sheet" role="dialog" aria-label="Menu">
+  <button class="icon x" id="close" aria-label="Close menu">✕</button>
+  <a href="#top">Home</a><a href="#spin">Spin a set</a><a href="#work">Lookbook</a><a href="#menu">Menu</a><a href="#book">Book your set</a>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="icon lbx" id="lbx" aria-label="Close photo">✕</button>
+  <button class="lbn" id="lbp" aria-label="Previous photo">‹</button>
+  <figure><img id="lbimg" alt=""><figcaption><span id="lbcap"></span><a class="btn pink" id="lbbook" href="#book">Book this set</a></figcaption></figure>
+  <button class="lbn" id="lbn" aria-label="Next photo">›</button>
+</div>
+
+<script>
+// Photo files. To swap a photo, replace the file in the images folder (keep the same name).
+var IMG={
+  "flor1":"images/pink-leopard-florals.jpg","chrm1":"images/black-gold-charms.jpg","flor2":"images/burgundy-blooms.jpg",
+  "gelx":"images/gelx-blue-chrome.jpg","dark1":"images/dark-art-stiletto.jpg","dark2":"images/ghost-marble.jpg","own":"images/artist-portrait.jpg"
+};
+// WhatsApp number in international format, digits only (example: 2348012345678).
+// If you ever leave it empty, the booking button copies the request instead so it can be pasted into a message.
+var WA="2349112042963";
+
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function waLink(text){return "https://wa.me/"+WA+(text?"?text="+encodeURIComponent(text):"")}
+
+  // photos
+  $("#f1").src=IMG.chrm1;$("#f2").src=IMG.flor2;$("#f3").src=IMG.flor1;$("#ownimg").src=IMG.own;
+
+  // loader: the nail fills with polish as the count climbs, then black curtains split open
+  var H0=document.documentElement,L=$("#loader"),cnt=$("#count"),fill=$("#nfill");
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function endLoader(){L.classList.add("done");H0.classList.remove("pre");document.body.style.overflow=""}
+  if(reduce){endLoader()}
+  else{
+    H0.classList.add("pre");document.body.style.overflow="hidden";
+    var start=null,DUR=3300;
+    (function tick(ts){
+      if(!start)start=ts;
+      var p=Math.min(1,(ts-start)/DUR),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      cnt.textContent=String(Math.round(100*p)).padStart(3,"0");
+      fill.setAttribute("y",(262*(1-e)).toFixed(1));
+      if(p<1)requestAnimationFrame(tick);
+      else setTimeout(function(){L.classList.add("open");setTimeout(function(){H0.classList.remove("pre")},350);setTimeout(endLoader,1100)},450);
+    })(performance.now());
+  }
+
+  // lookbook (each set named; tap to open the viewer)
+  var items=[
+    ["florals","Pink leopard florals","flor1"],["charms","Black and gold charms","chrm1"],
+    ["dark","Ghost marble","dark2"],["gelx","Gel-X blue chrome","gelx"],
+    ["florals","Burgundy blooms","flor2"],["dark","Black art stiletto","dark1"]
+  ];
+  var LT={florals:"Nail art",charms:"3D and charms",dark:"Nail art",gelx:"Gel-X"};
+  var g=$("#grid");
+  items.forEach(function(it){
+    var b=document.createElement("button");
+    b.className="tile";b.dataset.k=it[0];b.setAttribute("aria-label",it[1]);
+    b.innerHTML='<img src="'+IMG[it[2]]+'" alt="'+it[1]+' nail set" loading="lazy"><em>'+it[1]+'</em>';
+    g.appendChild(b);
+  });
+  document.querySelectorAll(".chips .chip").forEach(function(ch){
+    ch.addEventListener("click",function(){
+      document.querySelectorAll(".chips .chip").forEach(function(x){x.setAttribute("aria-pressed",x===ch)});
+      var f=ch.dataset.f;
+      g.querySelectorAll(".tile").forEach(function(tl){tl.classList.toggle("hide",f!=="all"&&tl.dataset.k!==f)});
+    });
+  });
+
+  // full-size viewer
+  var lb=$("#lb"),lbi=$("#lbimg"),cur=0,tx=0;
+  function vis(){return [].slice.call(g.querySelectorAll(".tile:not(.hide)"))}
+  function showLb(){var v=vis(),t=v[cur];if(!t)return;lbi.src=t.querySelector("img").src;lbi.alt=t.getAttribute("aria-label");$("#lbcap").textContent=t.getAttribute("aria-label");lb.dataset.k=t.dataset.k;lb.classList.add("open");document.body.style.overflow="hidden"}
+  function closeLb(){lb.classList.remove("open");document.body.style.overflow=""}
+  function lbStep(d){var n=vis().length;cur=(cur+d+n)%n;showLb()}
+  g.addEventListener("click",function(e){var t=e.target.closest(".tile");if(t){cur=vis().indexOf(t);showLb()}});
+  $("#lbx").onclick=closeLb;$("#lbp").onclick=function(){lbStep(-1)};$("#lbn").onclick=function(){lbStep(1)};
+  $("#lbbook").addEventListener("click",function(){setOpt("svcs",LT[lb.dataset.k]||"Nail art");closeLb()});
+  lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
+  lb.addEventListener("touchstart",function(e){tx=e.changedTouches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)lbStep(dx<0?1:-1)},{passive:true});
+  document.addEventListener("keydown",function(e){if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")lbStep(1);if(e.key==="ArrowLeft")lbStep(-1)});
+
+  // set roller: nail slot machine
+  // Each reel tile is a close-up cut from one of the main photos (x, y = nail position, cw = how much of the photo width to show).
+  var TILES={},ROLL=[
+    ["A","flor1",1.836,.24,[[.12,.50],[.22,.55],[.37,.565],[.56,.335],[.66,.15]]],
+    ["B","chrm1",1.833,.20,[[.12,.62],[.27,.60],[.395,.615],[.52,.605],[.30,.33]]],
+    ["C","flor2",1.326,.26,[[.50,.38],[.46,.46],[.44,.53],[.62,.74],[.74,.76]]],
+    ["D","gelx",1.362,.28,[[.60,.62],[.40,.45],[.84,.66],[.24,.86],[.20,.73]]],
+    ["F","dark2",1.853,.21,[[.35,.50],[.43,.47],[.54,.53],[.66,.56],[.80,.58]]]
+  ];
+  ROLL.forEach(function(s){s[4].forEach(function(p,i){TILES[s[0]+(i+1)]={img:s[1],ratio:s[2],cw:s[3],x:p[0],y:p[1]}})});
+  TILES.E1={img:"dark1",ratio:1.853,cw:.34,x:.64,y:.70};
+  // Cut each close-up once with a canvas, so spinning reels reuse small ready-made tiles.
+  var TILEURL={};
+  function buildTiles(done){
+    var used={};Object.keys(TILES).forEach(function(k){used[TILES[k].img]=1});
+    var names=Object.keys(used),left=names.length,loaded={};
+    function cut(){
+      Object.keys(TILES).forEach(function(k){
+        var t=TILES[k],im=loaded[t.img];
+        try{
+          var W=im.naturalWidth,H=im.naturalHeight,cwp=t.cw*W,chp=cwp*4/3;
+          var x0=Math.min(Math.max(t.x*W-cwp/2,0),W-cwp),y0=Math.min(Math.max(t.y*H-chp/2,0),H-chp);
+          var c=document.createElement("canvas");c.width=180;c.height=240;
+          c.getContext("2d").drawImage(im,x0,y0,cwp,chp,0,0,180,240);
+          TILEURL[k]=c.toDataURL("image/jpeg",.84);
+        }catch(e){TILEURL[k]=IMG[t.img]}
+      });
+      done();
+    }
+    names.forEach(function(n){var im=new Image();im.onload=im.onerror=function(){loaded[n]=im;if(--left===0)cut()};im.src=IMG[n]});
+  }
+  var SETS=[
+    {k:"A",name:"Pink leopard florals",svc:"Nail art"},
+    {k:"B",name:"Black and gold charms",svc:"3D and charms"},
+    {k:"C",name:"Burgundy blooms",svc:"Nail art"},
+    {k:"D",name:"Gel-X blue chrome",svc:"Gel-X"},
+    {k:"F",name:"Ghost marble",svc:"Nail art"}
+  ];
+  buildTiles(function(){
+    var mach=$("#mach"),reelsEl=$("#reels"),mstat=$("#mstat"),mhead=$("#mhead"),res=$("#res"),sb=$("#spinbtn"),sbook=$("#spinbook"),lever=$("#lever"),foil=$("#foil");
+    var pool=Object.keys(TILES),strips=[],rls=[],curKeys=[],cur=0,busy=false;
+    mach.querySelectorAll(".lights i").forEach(function(l,i){l.style.animationDelay=(i*.07)+"s"});
+    function tile(k){var m=new Image();m.src=TILEURL[k];m.alt="";m.draggable=false;return m}
+    for(var r=0;r<5;r++){
+      var rl=document.createElement("div");rl.className="rl";
+      var st=document.createElement("div");st.className="strip";
+      curKeys.push(SETS[0].k+(r+1));st.appendChild(tile(curKeys[r]));
+      rl.appendChild(st);reelsEl.appendChild(rl);strips.push(st);rls.push(rl);
+    }
+    function sizeReels(){reelsEl.style.setProperty("--h",Math.round(rls[0].clientWidth*4/3)+"px")}
+    sizeReels();addEventListener("resize",sizeReels);
+    function pad(n){return n<10?"0"+n:""+n}
+    function rnd(){return pool[Math.floor(Math.random()*pool.length)]}
+    function burst(){
+      foil.innerHTML="";
+      for(var n=0;n<38;n++){
+        var p=document.createElement("i");if(n%4===0)p.className="p";
+        p.style.setProperty("--dx",((Math.random()-.5)*340)+"px");
+        p.style.setProperty("--up",(-(70+Math.random()*150))+"px");
+        p.style.setProperty("--dn",(40+Math.random()*130)+"px");
+        p.style.setProperty("--r",(Math.random()*720-360)+"deg");
+        p.style.animationDelay=(Math.random()*.14)+"s";
+        foil.appendChild(p);
+      }
+      setTimeout(function(){foil.innerHTML=""},2000);
+    }
+    function finish(next){
+      cur=next;var S=SETS[next];
+      strips.forEach(function(st,i){curKeys[i]=S.k+(i+1);st.style.transition="none";st.style.transform="none";st.innerHTML="";st.appendChild(tile(curKeys[i]))});
+      mach.classList.remove("spin");mach.classList.add("win");
+      mhead.innerHTML="Set no. "+pad(next+1)+" of "+pad(SETS.length)+" <b>✦</b> joy_beyoutyparlour";
+      mstat.textContent="Your set";
+      res.innerHTML="You landed on<b>"+S.name+"</b>";
+      sbook.hidden=false;sbook.dataset.t=S.svc;
+      sb.disabled=false;sb.textContent="Spin again";busy=false;
+      if(!reduce)burst();
+    }
+    function spin(){
+      if(busy)return;busy=true;
+      var next;do{next=Math.floor(Math.random()*SETS.length)}while(next===cur);
+      mach.classList.remove("win","idle");mach.classList.add("spin");
+      mstat.textContent="Spinning";res.textContent="Spinning…";sbook.hidden=true;sb.disabled=true;
+      if(reduce){finish(next);return}
+      lever.classList.add("pull");setTimeout(function(){lever.classList.remove("pull")},420);
+      sizeReels();var h=Math.round(rls[0].clientWidth*4/3),total=0;
+      strips.forEach(function(st,i){
+        var n=8+i*2,dur=1.45+i*.36;
+        st.innerHTML="";st.appendChild(tile(curKeys[i]));
+        for(var k=0;k<n;k++)st.appendChild(tile(rnd()));
+        st.appendChild(tile(SETS[next].k+(i+1)));
+        st.style.transition="none";st.style.transform="translateY(0)";void st.offsetHeight;
+        st.style.transition="transform "+dur+"s cubic-bezier(.13,.7,.2,1)";
+        st.style.transform="translateY(-"+((n+1)*h)+"px)";
+        rls[i].classList.add("go");
+        setTimeout(function(){rls[i].classList.remove("go");rls[i].classList.add("land");setTimeout(function(){rls[i].classList.remove("land")},420)},dur*1000-250);
+        total=Math.max(total,dur);
+      });
+      setTimeout(function(){finish(next)},total*1000+200);
+    }
+    sb.addEventListener("click",spin);lever.addEventListener("click",spin);
+    sbook.addEventListener("click",function(){setOpt("svcs",sbook.dataset.t||"Nail art")});
+  });
+
+  // menu list
+  var sv=[
+    ["Gel-X extensions","Soft gel tips in your shape and length, built light, glossy and strong.","Gel-X"],
+    ["Acrylic sets","Sculpted strength for extra long, extra dramatic shapes.","Acrylic set"],
+    ["Hand-painted nail art","Leopard, marble, florals and ghost art, all painted by hand.","Nail art"],
+    ["3D florals and gold charms","Sculpted blooms, chains and charms for a showpiece set.","3D and charms"],
+    ["Chrome and cat-eye","Shimmering magnetic finishes that move with the light.","Chrome"],
+    ["Refills and removal","Keep your set fresh, or take it off the safe way.","Refill or removal"]
+  ],ml=$("#mlist");
+  sv.forEach(function(s,i){
+    var d=document.createElement("div");d.className="mi";
+    d.innerHTML='<span class="no">0'+(i+1)+'</span><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><small>Price on request</small></div><a class="go bk-link" data-t="'+s[2]+'" href="#book" aria-label="Book '+s[0]+'">→</a>';
+    ml.appendChild(d);
+  });
+
+  // booking: live summary + WhatsApp
+  var sel={svcs:"Gel-X",shapes:"Stiletto",lens:"Long"},dt=$("#d"),fm=$("#fmsg");
+  dt.min=new Date().toISOString().slice(0,10);
+  function fdate(long){return dt.value?new Date(dt.value+"T12:00").toLocaleDateString(undefined,long?{weekday:"long",day:"numeric",month:"long",year:"numeric"}:{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"To be agreed"}
+  function upd(){
+    $("#s-svc").textContent=sel.svcs;$("#s-shape").textContent=sel.shapes;$("#s-len").textContent=sel.lens;
+    $("#s-date").textContent=fdate(false);$("#s-time").textContent=$("#t").value;$("#s-name").textContent=$("#n").value.trim()||"Your name";
+  }
+  function setOpt(group,v){sel[group]=v;document.querySelectorAll("#"+group+" .chip").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.t===v)});upd()}
+  ["svcs","shapes","lens"].forEach(function(gp){document.querySelectorAll("#"+gp+" .chip").forEach(function(x){x.onclick=function(){setOpt(gp,x.dataset.t)}})});
+  document.querySelectorAll(".bk-link").forEach(function(a){a.addEventListener("click",function(){setOpt("svcs",a.dataset.t)})});
+  ["d","t","n"].forEach(function(id){["input","change"].forEach(function(ev){$("#"+id).addEventListener(ev,upd)})});
+  function msg(){
+    return "Hello joy_beyoutyparlour, I would like to book a nail appointment.\n\nService: "+sel.svcs+"\nShape: "+sel.shapes+"\nLength: "+sel.lens+"\nDate: "+(dt.value?fdate(true):"Not decided yet")+" ("+$("#t").value+")\nName: "+$("#n").value+"\nPhone: "+$("#p").value+"\nNotes: "+($("#m").value||"None")+"\n\nI will send my inspo photos here.";
+  }
+  function ok(){
+    if(!$("#n").value.trim()){fm.textContent="Add your name so we know who to reply to.";$("#n").focus();return false}
+    if($("#p").value.replace(/\D/g,"").length<7){fm.textContent="Add a phone or WhatsApp number we can reach you on.";$("#p").focus();return false}
+    fm.textContent="";return true;
+  }
+  var waBtn=$("#wa"),ask=$("#ask"),fwa=$("#fwa");
+  if(WA){ask.href=waLink("Hello joy_beyoutyparlour, I have a question.");ask.target="_blank";ask.rel="noopener";fwa.href=waLink("");fwa.hidden=false}
+  else{waBtn.textContent="Copy my booking request";waBtn.removeAttribute("target")}
+  waBtn.addEventListener("click",function(e){
+    if(!ok()){e.preventDefault();return}
+    if(WA){waBtn.href=waLink(msg());return}
+    e.preventDefault();
+    var t=msg(),done=function(){fm.style.color="#1a7f4b";fm.textContent="Copied. Paste it in a message to the studio."};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fm.textContent=t})}else{fm.textContent=t}
+  });
+
+  // menu sheet
+  var sh=$("#sheet"),mb=$("#menuBtn");
+  function tog(o){sh.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)}
+  mb.onclick=function(){tog(true)};$("#close").onclick=function(){tog(false)};
+  sh.querySelectorAll("a").forEach(function(a){a.onclick=function(){tog(false)}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")tog(false)});
+})();
+</script>
+</body>
+</html>
