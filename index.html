@@ -418,7 +418,11 @@ var WA="2349112042963";
   function waLink(text){return "https://wa.me/"+WA+(text?"?text="+encodeURIComponent(text):"")}
 
   // photos
-  $("#f1").src=IMG.chrm1;$("#f2").src=IMG.flor2;$("#f3").src=IMG.flor1;$("#ownimg").src=IMG.own;
+  // each frame tries the next photo if one is missing, so there are never empty frames
+  function firstOf(el,keys){var i=0;(function next(){if(i>=keys.length){var f=el.closest(".fc");if(f)f.style.display="none";return}var k=keys[i++],im=new Image();im.onload=function(){el.src=IMG[k]};im.onerror=next;im.src=IMG[k]})()}
+  firstOf($("#f1"),["chrm1","gelx","dark2"]);firstOf($("#f2"),["flor2","dark1","gelx"]);firstOf($("#f3"),["flor1","chrm1","gelx"]);
+  $("#ownimg").onerror=function(){var f=this.closest(".frame");if(f)f.style.display="none"};
+  $("#ownimg").src=IMG.own;
 
   // loader: the nail fills with polish as the count climbs, then black curtains split open
   var H0=document.documentElement,L=$("#loader"),cnt=$("#count"),fill=$("#nfill");
@@ -451,6 +455,7 @@ var WA="2349112042963";
     b.className="tile";b.dataset.k=it[0];b.setAttribute("aria-label",it[1]);
     b.innerHTML='<img src="'+IMG[it[2]]+'" alt="'+it[1]+' nail set" loading="lazy"><em>'+it[1]+'</em>';
     g.appendChild(b);
+    b.querySelector("img").onerror=function(){b.remove()};
   });
   document.querySelectorAll(".chips .chip").forEach(function(ch){
     ch.addEventListener("click",function(){
@@ -493,6 +498,7 @@ var WA="2349112042963";
     function cut(){
       Object.keys(TILES).forEach(function(k){
         var t=TILES[k],im=loaded[t.img];
+        if(!im||!im.naturalWidth){delete TILES[k];return}
         try{
           var W=im.naturalWidth,H=im.naturalHeight,cwp=t.cw*W,chp=cwp*4/3;
           var x0=Math.min(Math.max(t.x*W-cwp/2,0),W-cwp),y0=Math.min(Math.max(t.y*H-chp/2,0),H-chp);
@@ -501,6 +507,8 @@ var WA="2349112042963";
           TILEURL[k]=c.toDataURL("image/jpeg",.84);
         }catch(e){TILEURL[k]=IMG[t.img]}
       });
+      SETS=SETS.filter(function(s){return TILES[s.k+"1"]});
+      if(SETS.length<2){var sec=$("#spin");if(sec)sec.style.display="none";return}
       done();
     }
     names.forEach(function(n){var im=new Image();im.onload=im.onerror=function(){loaded[n]=im;if(--left===0)cut()};im.src=IMG[n]});
