@@ -159,6 +159,7 @@ details p{color:var(--mute);padding:0 0 18px;max-width:52ch}
 .cols a[hidden]{display:none}
 .wm{margin-top:46px;text-align:center;font:400 clamp(44px,15vw,200px)/.9 var(--disp);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(217,180,95,.55);user-select:none;white-space:nowrap;overflow:hidden}
 
+
 /* set roller: slot machine */
 .slotsec{background:radial-gradient(70% 45% at 50% 30%,rgba(255,79,157,.22),transparent 70%),linear-gradient(180deg,#fbe9e6,#f7d3df 55%,#fbe9e6);padding:84px 0 40px;overflow:hidden}
 .slotwrap{position:relative;max-width:400px;margin:36px auto 0}
@@ -209,6 +210,7 @@ details p{color:var(--mute);padding:0 0 18px;max-width:52ch}
 #sheet a{font:400 clamp(60px,18vw,110px)/1 var(--disp);letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:#fff}
 #sheet a:hover{color:var(--pink)}
 #sheet .x{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:22px}
+
 
 /* viewer */
 #lb{position:fixed;inset:0;z-index:80;background:rgba(10,7,8,.96);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -402,10 +404,10 @@ details p{color:var(--mute);padding:0 0 18px;max-width:52ch}
 </div>
 
 <script>
-// Photo files. To swap a photo, replace the file in the images folder (keep the same name).
+// Photo files sit next to this file. To swap a photo, upload a new one with the same name.
 var IMG={
-  "flor1":"images/pink-leopard-florals.jpg","chrm1":"images/black-gold-charms.jpg","flor2":"images/burgundy-blooms.jpg",
-  "gelx":"images/gelx-blue-chrome.jpg","dark1":"images/dark-art-stiletto.jpg","dark2":"images/ghost-marble.jpg","own":"images/artist-portrait.jpg"
+  "flor1":"pink-leopard-florals.jpg","chrm1":"black-gold-charms.jpg","flor2":"burgundy-blooms.jpg",
+  "gelx":"gelx-blue-chrome.jpg","dark1":"dark-art-stiletto.jpg","dark2":"ghost-marble.jpg","own":"artist-portrait.jpg"
 };
 // WhatsApp number in international format, digits only (example: 2348012345678).
 // If you ever leave it empty, the booking button copies the request instead so it can be pasted into a message.
